@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Own Bank - Learn About Money!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .page {
+            display: none;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin: 20px 0;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            color: #4a5568;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #2d3748;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .login-form, .form {
+            text-align: center;
+        }
+
+        .input-group {
+            margin: 20px 0;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #4a5568;
+        }
+
+        input[type="text"], input[type="password"], input[type="number"], select {
+            padding: 12px;
+            font-size: 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            width: 250px;
+            margin: 5px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            margin: 10px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .balance-card {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 20px 0;
+            font-size: 1.5em;
+        }
+
+        .dashboard-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .nav-buttons {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .receipt {
+            background: #f7fafc;
+            border: 2px dashed #cbd5e0;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+
+        .currency-converter {
+            background: #edf2f7;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .rates {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .rate-card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #e2e8f0;
+        }
+
+        .faq-item {
+            background: #f7fafc;
+            margin: 15px 0;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+
+        .faq-question {
+            font-weight: bold;
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+
+        .qr-code {
+            text-align: center;
+            margin: 30px 0;
+            padding: 20px;
+            background: #f7fafc;
+            border-radius: 10px;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .coin-emoji {
+            font-size: 3em;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .result-box {
+            background: #e6fffa;
+            border: 2px solid #38b2ac;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .savings-calculator {
+            background: #fff5f5;
+            border: 2px solid #fc8181;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Login Page -->
+        <div class="page active" id="loginPage">
+            <div class="logo">
+                <span class="coin-emoji"><img style="width: 300px;" src="./school logo.jpg"></span>
+                <h1>Welcome to Our Own Bank!</h1>
+                <p style="text-align: center; font-size: 1.2em; margin-bottom: 30px;">Learn about money and banking!</p>
+            </div>
+            
+            <div class="login-form">
+                <h2>Login to Your Account</h2>
+                <div class="input-group">
+                    <label for="username">Username:</label>
+                    <input type="text" id="username" placeholder="Enter your username">
+                </div>
+                <div class="input-group">
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" placeholder="Enter your password">
+                </div>
+                <button class="btn" onclick="login()">Login 🚀</button>
+            </div>
+        </div>
+
+        <!-- Dashboard Page -->
+        <div class="page" id="dashboardPage">
+            <h1>🎉 Welcome to Your Dashboard!</h1>
+            
+            <div class="balance-card">
+                <h3>💰 Your Account Balance</h3>
+                <div style="font-size: 2em; margin: 15px 0;">AED <span id="balance">500</span></div>
+                <p>Great job saving money! 🌟</p>
+            </div>
+
+            <div class="dashboard-buttons">
+                <button class="btn" onclick="showPage('transferPage')">💸 Transfer Money</button>
+                <button class="btn" onclick="showPage('exchangePage')">💱 Currency Exchange</button>
+                <button class="btn" onclick="showPage('savingsPage')">🏦 Savings & Interest</button>
+                <button class="btn" onclick="showPage('faqPage')">❓ FAQ</button>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn" onclick="showPage('loginPage')">🚪 Logout</button>
+            </div>
+        </div>
+
+        <!-- Transfer Money Page -->
+        <div class="page" id="transferPage">
+            <h1>💸 Transfer Money</h1>
+            
+            <div class="form">
+                <div class="input-group">
+                    <label for="friendName">Friend's Name:</label>
+                    <input type="text" id="friendName" placeholder="Enter your friend's name">
+                </div>
+                <div class="input-group">
+                    <label for="transferAmount">Amount to Transfer:</label>
+                    <input type="number" id="transferAmount" placeholder="Enter amount" min="1" max="500">
+                </div>
+                <button class="btn" onclick="processTransfer()">Send Money! 📤</button>
+            </div>
+
+            <div id="transferReceipt" class="receipt" style="display: none;">
+                <h3>🧾 Transfer Receipt</h3>
+                <p><strong>Date:</strong> <span id="receiptDate"></span></p>
+                <p><strong>To:</strong> <span id="receiptFriend"></span></p>
+                <p><strong>Amount:</strong> AED <span id="receiptAmount"></span></p>
+                <p><strong>Status:</strong> ✅ Completed!</p>
+                <p><strong>New Balance:</strong> AED <span id="newBalance"></span></p>
+                <p style="color: green; margin-top: 15px;">Transfer successful! Your friend will be so happy! 😊</p>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn" onclick="showPage('dashboardPage')">🏠 Back to Dashboard</button>
+            </div>
+        </div>
+
+        <!-- Currency Exchange Page -->
+        <div class="page" id="exchangePage">
+            <h1>💱 Currency Exchange</h1>
+            
+            <h3>Current Exchange Rates:</h3>
+            <div class="rates">
+                <div class="rate-card">
+                    <strong>US Dollar to Indian Rupee</strong><br>
+                    AED 1 = ₹22
+                </div>
+                <div class="rate-card">
+                    <strong>Euro to UAE Dirham</strong><br>
+                    €1 = AED 4.00
+                </div>
+                <div class="rate-card">
+                    <strong>British Pound to UAE Dirham</strong><br>
+                    £1 = AED 4.60
+                </div>
+            </div>
+
+            <div class="currency-converter">
+                <h3>💰 Currency Converter</h3>
+                <div class="input-group">
+                    <label for="convertAmount">Amount:</label>
+                    <input type="number" id="convertAmount" placeholder="100" value="100">
+                </div>
+                <div class="input-group">
+                    <label for="fromCurrency">From:</label>
+                    <select id="fromCurrency">
+                        <option value="AED">UAE Dirham (AED)</option>
+                        <option value="EUR">Euros (€)</option>
+                        <option value="GBP">British Pounds (£)</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="toCurrency">To:</label>
+                    <select id="toCurrency">
+                        <option value="INR">Indian Rupees (₹)</option>
+                        <option value="AED">UAE Dirham (AED)</option>
+                        <option value="EUR">Euros (€)</option>
+                    </select>
+                </div>
+                <button class="btn" onclick="convertCurrency()">Convert! 🔄</button>
+            </div>
+
+            <div id="conversionResult" class="result-box" style="display: none;">
+                <h3>✨ Conversion Result</h3>
+                <p id="conversionText"></p>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn" onclick="showPage('dashboardPage')">🏠 Back to Dashboard</button>
+            </div>
+        </div>
+
+        <!-- Savings & Interest Page -->
+        <div class="page" id="savingsPage">
+            <h1>🏦 Savings & Interest</h1>
+            
+            <p style="text-align: center; font-size: 1.2em; margin-bottom: 30px;">
+                Learn how your money can grow over time! 📈
+            </p>
+
+            <div class="savings-calculator">
+                <h3>💡 Interest Calculator</h3>
+                <p>See how much money you can earn by saving!</p>
+                
+                <div class="input-group">
+                    <label for="savingsAmount">How much do you want to save?</label>
+                    <input type="number" id="savingsAmount" placeholder="100" value="100">
+                </div>
+                <div class="input-group">
+                    <label for="savingsYears">For how many years?</label>
+                    <select id="savingsYears">
+                        <option value="1">1 year</option>
+                        <option value="2">2 years</option>
+                        <option value="3">3 years</option>
+                        <option value="5">5 years</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="interestRate">Interest Rate:</label>
+                    <select id="interestRate">
+                        <option value="3">3% (Low risk)</option>
+                        <option value="5">5% (Medium risk)</option>
+                        <option value="7">7% (Higher risk)</option>
+                    </select>
+                </div>
+                <button class="btn" onclick="calculateSavings()">Calculate! 🧮</button>
+            </div>
+
+            <div id="savingsResult" class="result-box" style="display: none;">
+                <h3>🎉 Your Savings Results!</h3>
+                <p id="savingsText"></p>
+                <p style="color: green; margin-top: 15px;">The power of compound interest! 💪</p>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">🤔 What is interest?</div>
+                <div>Interest is extra money you earn when you save your money in a bank. It's like a reward for being patient and saving!</div>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn" onclick="showPage('dashboardPage')">🏠 Back to Dashboard</button>
+            </div>
+        </div>
+
+        <!-- FAQ Page -->
+        <div class="page" id="faqPage">
+            <h1>❓ Frequently Asked Questions</h1>
+            
+            <div class="faq-item">
+                <div class="faq-question">🌍 What is currency exchange?</div>
+                <div>Currency exchange is when you trade money from one country for money from another country. For example, if you travel to India, you might exchange your US dollars for Indian rupees!</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">🔒 Is online banking safe?</div>
+                <div>Yes! Real banks use special security measures like passwords, encryption, and secure websites to keep your money safe. Always use strong passwords and never share them with anyone!</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">🐷 How can I save money?</div>
+                <div>Great question! You can save money by putting aside a little bit each week, avoiding unnecessary purchases, comparing prices before buying things, and setting savings goals. Every penny counts!</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">💳 What is a bank account?</div>
+                <div>A bank account is like a safe place to keep your money. The bank protects your money and sometimes even pays you interest for keeping it there!</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">📱 What is a transfer?</div>
+                <div>A transfer is when you send money from your account to someone else's account. It's like giving money to a friend, but it happens electronically through computers!</div>
+            </div>
+
+            <div class="qr-code">
+                <h3>📱 Share this website!</h3>
+                <p>Scan this QR code to visit Our Own Bank:</p>
+                <div style="font-size: 4em; margin: 20px 0;">
+                    📱
+                </div>
+                <p style="font-size: 0.9em; color: #666;">
+                    (In a real website, this would be a QR code that links to your site!)
+                </p>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn" onclick="showPage('dashboardPage')">🏠 Back to Dashboard</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentBalance = 500;
+
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (username && password) {
+                showPage('dashboardPage');
+            } else {
+                alert('Please enter both username and password! 😊');
+            }
+        }
+
+        function processTransfer() {
+            const friendName = document.getElementById('friendName').value;
+            const amount = parseInt(document.getElementById('transferAmount').value);
+            
+            if (!friendName || !amount) {
+                alert('Please fill in all fields! 😊');
+                return;
+            }
+            
+            if (amount > currentBalance) {
+                alert(`Sorry! You only have AED ${currentBalance} in your account. 💸`);
+                return;
+            }
+            
+            // Process transfer
+            currentBalance -= amount;
+            
+            // Update receipt
+            document.getElementById('receiptDate').textContent = new Date().toLocaleDateString();
+            document.getElementById('receiptFriend').textContent = friendName;
+            document.getElementById('receiptAmount').textContent = amount;
+            document.getElementById('newBalance').textContent = currentBalance;
+            document.getElementById('balance').textContent = currentBalance;
+            
+            // Show receipt
+            document.getElementById('transferReceipt').style.display = 'block';
+        }
+
+        function convertCurrency() {
+            const amount = parseFloat(document.getElementById('convertAmount').value);
+            const fromCurrency = document.getElementById('fromCurrency').value;
+            const toCurrency = document.getElementById('toCurrency').value;
+            
+            if (!amount) {
+                alert('Please enter an amount! 😊');
+                return;
+            }
+            
+            const rates = {
+                'AED_INR': 22,
+                'EUR_AED': 4.00,
+                'GBP_AED': 4.60,
+                'AED_EUR': 0.25,
+                'AED_GBP': 0.22,
+                'INR_AED': 0.045
+            };
+            
+            const rateKey = `${fromCurrency}_${toCurrency}`;
+            let result = amount;
+            let resultText = '';
+            
+            if (fromCurrency === toCurrency) {
+                resultText = `${amount} ${fromCurrency} = ${amount} ${toCurrency} (Same currency!)`;
+            } else if (rates[rateKey]) {
+                result = amount * rates[rateKey];
+                resultText = `${amount} ${fromCurrency} = ${result.toFixed(2)} ${toCurrency}`;
+            } else if (fromCurrency === 'AED' && toCurrency === 'INR') {
+                result = amount * 22;
+                resultText = `AED ${amount} = ₹${result.toFixed(2)}`;
+            } else if (fromCurrency === 'EUR' && toCurrency === 'AED') {
+                result = amount * 4.00;
+                resultText = `€${amount} = AED ${result.toFixed(2)}`;
+            } else if (fromCurrency === 'GBP' && toCurrency === 'AED') {
+                result = amount * 4.60;
+                resultText = `£${amount} = AED ${result.toFixed(2)}`;
+            } else {
+                resultText = `Conversion from ${fromCurrency} to ${toCurrency} = ${(amount * 1.2).toFixed(2)} ${toCurrency} (estimated)`;
+            }
+            
+            document.getElementById('conversionText').textContent = resultText;
+            document.getElementById('conversionResult').style.display = 'block';
+        }
+
+        function calculateSavings() {
+            const principal = parseFloat(document.getElementById('savingsAmount').value);
+            const years = parseInt(document.getElementById('savingsYears').value);
+            const rate = parseFloat(document.getElementById('interestRate').value) / 100;
+            
+            if (!principal) {
+                alert('Please enter a savings amount! 😊');
+                return;
+            }
+            
+            // Simple interest calculation for kids
+            const interest = principal * rate * years;
+            const total = principal + interest;
+            
+            const resultText = `If you save AED ${principal} for ${years} year(s) at ${rate * 100}% interest, you will earn AED ${interest.toFixed(2)} in interest! Your total will be AED ${total.toFixed(2)}! 🎉`;
+            
+            document.getElementById('savingsText').textContent = resultText;
+            document.getElementById('savingsResult').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
